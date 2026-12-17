@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Background remover</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Cut out the background</h1>
+      <p>Add a photo and get back a transparent PNG. Only a reduced-size copy is sent for processing, in memory, and nothing is saved.</p>
+    </header>
+
+    <section class="mat" aria-live="polite">
+      <label class="drop" id="drop" for="file">
+        <input class="sr-only" type="file" id="file" accept="image/jpeg,image/png,image/webp">
+        <span class="drop-title">Drop a photo here</span>
+        <span class="drop-sub">or click to choose one. You can also paste an image from your clipboard. JPG, PNG or WebP, up to 25 MB.</span>
+      </label>
+
+      <div class="busy" id="busy" hidden>
+        <div class="spinner" aria-hidden="true"></div>
+        <p>Cutting out the subject…</p>
+      </div>
+
+      <div class="error" id="error" role="alert" hidden>
+        <p id="errorText"></p>
+        <button class="btn" type="button" id="retry">Try another photo</button>
+      </div>
+
+      <div class="result" id="result" hidden>
+        <div class="pair">
+          <figure>
+            <div class="frame"><img id="before" alt="Your original photo"></div>
+            <figcaption>Original</figcaption>
+          </figure>
+          <figure>
+            <div class="frame checker" id="cutFrame"><img id="after" alt="Your photo with the background removed"></div>
+            <figcaption>Background removed</figcaption>
+          </figure>
+        </div>
+        <div class="controls">
+          <div class="swatches" role="group" aria-label="Preview background">
+            <span>Preview on</span>
+            <button type="button" class="swatch checker" data-bg="checker" aria-label="Transparent" aria-pressed="true"></button>
+            <button type="button" class="swatch" data-bg="#ffffff" style="background:#ffffff" aria-label="White" aria-pressed="false"></button>
+            <button type="button" class="swatch" data-bg="#111111" style="background:#111111" aria-label="Black" aria-pressed="false"></button>
+            <button type="button" class="swatch" data-bg="#2e8b57" style="background:#2e8b57" aria-label="Green" aria-pressed="false"></button>
+          </div>
+          <div class="actions">
+            <button class="btn" type="button" id="again">Choose another photo</button>
+            <a class="btn primary" id="download" download="cutout.png" href="#">Download PNG</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <p class="note">Works best on photos with one clear main subject. The download is always a transparent PNG, whichever preview background you pick.</p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
