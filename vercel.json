@@ -1,7 +1,7 @@
 {
   "outputDirectory": "",
   "functions": {
-    "remove.py": {
+    "api/remove.py": {
       "includeFiles": "model/**",
       "maxDuration": 60
     }
