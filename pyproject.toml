@@ -9,4 +9,4 @@ dependencies = [
 ]
 
 [tool.vercel]
-entrypoint = "remove:handler"
+entrypoint = "api.remove:handler"
