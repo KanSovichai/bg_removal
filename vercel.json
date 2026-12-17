@@ -1,9 +1,3 @@
 {
-  "outputDirectory": "",
-  "functions": {
-    "api/remove.py": {
-      "includeFiles": "model/**",
-      "maxDuration": 60
-    }
-  }
+  "outputDirectory": "public"
 }

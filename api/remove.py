@@ -12,7 +12,7 @@ import cv2
 import numpy as np
 import onnxruntime as ort
 
-MODEL_PATH = Path(__file__).resolve().parent / "model" / "model.onnx"
+MODEL_PATH = Path(__file__).resolve().parent.parent / "model" / "model.onnx"
 MAX_BYTES = 4 * 1024 * 1024            # Vercel rejects larger request bodies anyway
 MEAN = np.array([0.485, 0.456, 0.406], dtype=np.float32)   # same as training
 STD = np.array([0.229, 0.224, 0.225], dtype=np.float32)
