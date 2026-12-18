@@ -3,7 +3,7 @@
 ```
 api/remove.py     Python function: photo in, mask PNG out (onnxruntime, no PyTorch)
 public/           the web page (index.html, style.css, app.js)
-model/model.onnx  your trained model (you create this, see step 1)
+model/model.onnx  trained model
 vercel.json, requirements.txt
 ```
 
