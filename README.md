@@ -16,28 +16,6 @@ Because the server only receives a small copy and returns a small mask, this sta
 well inside Vercel's request/response size limits, and the full-resolution photo
 never leaves the browser. Nothing is written to disk by this code.
 
-## 1. Convert your model to ONNX
-Vercel's Python functions are limited to 500 MB, which rules out PyTorch, so the
-model is converted to ONNX. Run this where PyTorch is installed (your training
-project folder, or Colab):
-```
-pip install onnxruntime
-python export_onnx.py --checkpoint checkpoints/best.pt --out model.onnx
-```
-It prints the maximum difference against PyTorch, which should be tiny (below 0.001).
-Copy the result to `model/model.onnx` in this project.
-
-## 2. Deploy
-```
-npm i -g vercel
-vercel            # first run: log in and answer the prompts (preview deployment)
-vercel --prod     # production deployment
-```
-Deploying with the CLI is recommended: `model.onnx` is about 90-100 MB, which is
-right at GitHub's 100 MB per-file limit, so pushing it through Git can fail.
-
-To test locally first: `vercel dev` (needs Python 3.12 on your machine).
-
 ## Things to know
 - **First request is slower.** After the function has been idle it has to start up and
   load the model (a few seconds). Later requests are faster.
